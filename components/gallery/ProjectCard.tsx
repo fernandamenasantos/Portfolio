@@ -22,7 +22,7 @@ export default function ProjectCard({ project, index, featured = false, variant 
       >
         <Link href={`/project/${project.id}`}>
           <div
-            className="relative overflow-hidden rounded-2xl cursor-pointer aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+            className="relative overflow-hidden rounded-2xl cursor-pointer aspect-[4/3] sm:aspect-[16/9]"
             style={{ background: '#0d0d14' }}
           >
             {/* Thumbnail */}
