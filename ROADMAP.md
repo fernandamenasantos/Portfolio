@@ -185,13 +185,13 @@ El clone traverse ahora asigna un ID único (`mesh_<random>`) a cualquier malla 
 
 - [ ] **Escena completa del café como un solo proyecto** — exportar el GLB con todos los objetos nombrados, rellenar `meshInfo` con cada malla seleccionable (Lamp, Counter, Chair, etc.). El sistema actual ya soporta esto sin cambios de código.
 - [ ] **Galería de imágenes por proyecto** — el campo `images` ya está en el tipo `Project` pero no tiene UI. Agregar un carrusel/grid en el sidebar del visor para renders adicionales.
-- [ ] **Indicador de progreso de carga** — reemplazar el spinner por una barra de progreso usando `useProgress` de Drei, que muestra el porcentaje real de descarga del GLB.
+- [x] **Indicador de progreso de carga** — `LoadingOverlay` ahora usa `useProgress` de Drei. Muestra una barra animada y el porcentaje real de descarga del GLB en lugar del spinner.
 - [ ] **Autorotate toggle** — botón en el visor para activar rotación automática del modelo.
 - [x] **Modos de visualización** — selector Shaded / Wireframe / Clay en la esquina superior derecha del visor (`DisplayModeSelector`). Wireframe usa `EdgesGeometry` (solo aristas reales, sin diagonales de triángulos), Clay sobreescribe con tono mate neutro, Shaded restaura materiales originales. El modo se resetea al navegar entre proyectos.
 - [x] **Auto-centrado de modelos** — bounding box centering en el clone useEffect. Cualquier GLB se centra automáticamente en el origen para que OrbitControls siempre encuadre el modelo correctamente.
-- [ ] **Screenshot** — botón que llama a `gl.domElement.toDataURL()` y descarga la imagen del canvas actual.
+- [x] **Screenshot** — botón en `ViewerToolbar` (esquina inferior derecha) que llama a `gl.domElement.toDataURL()` y descarga `render.png`. Canvas tiene `preserveDrawingBuffer: true`. Señal vía `screenshotKey` en el store.
 - [ ] **Fullscreen** — botón que pone el canvas en pantalla completa con la API nativa.
-- [ ] **Reset cámara** — botón para volver a la posición inicial de la cámara.
+- [x] **Reset cámara** — botón en `ViewerToolbar` que llama a `OrbitControls.reset()`. Señal vía `cameraResetKey` en el store; el handler vive en `SceneHandlers` dentro del Canvas.
 - [ ] **Controles táctiles** — OrbitControls ya soporta touch, pero el panel de Scene y el MeshInfoPanel no están optimizados para pantallas pequeñas.
 
 ---

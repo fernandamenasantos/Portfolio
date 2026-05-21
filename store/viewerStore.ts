@@ -14,6 +14,8 @@ interface ViewerState {
   isolatedMesh: string | null;   // name of the mesh currently isolated (others hidden)
   isLoading: boolean;
   displayMode: DisplayMode;
+  cameraResetKey: number;
+  screenshotKey: number;
 
   setEnvironment: (env: EnvironmentPreset) => void;
   setAmbientIntensity: (v: number) => void;
@@ -25,6 +27,8 @@ interface ViewerState {
   setLoading: (v: boolean) => void;
   applySceneConfig: (config: Partial<SceneConfig>) => void;
   setDisplayMode: (mode: DisplayMode) => void;
+  requestCameraReset: () => void;
+  requestScreenshot: () => void;
 }
 
 export const useViewerStore = create<ViewerState>((set) => ({
@@ -39,6 +43,8 @@ export const useViewerStore = create<ViewerState>((set) => ({
   isolatedMesh: null,
   isLoading: true,
   displayMode: 'shaded',
+  cameraResetKey: 0,
+  screenshotKey: 0,
 
   setEnvironment: (environment) =>
     set((s) => ({ scene: { ...s.scene, environment } })),
@@ -64,4 +70,7 @@ export const useViewerStore = create<ViewerState>((set) => ({
     set((s) => ({ scene: { ...s.scene, ...config } })),
 
   setDisplayMode: (displayMode) => set({ displayMode }),
+
+  requestCameraReset: () => set((s) => ({ cameraResetKey: s.cameraResetKey + 1 })),
+  requestScreenshot: () => set((s) => ({ screenshotKey: s.screenshotKey + 1 })),
 }));

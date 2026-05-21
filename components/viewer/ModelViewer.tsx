@@ -10,6 +10,7 @@ import EnvironmentSelector from './EnvironmentSelector';
 import LoadingOverlay from './LoadingOverlay';
 import ViewerErrorBoundary from './ViewerErrorBoundary';
 import DisplayModeSelector from './DisplayModeSelector';
+import ViewerToolbar from './ViewerToolbar';
 
 interface Props {
   project: Project;
@@ -55,12 +56,15 @@ export default function ModelViewer({ project }: Props) {
       {/* Display mode buttons — top right */}
       {!isLoading && <DisplayModeSelector />}
 
+      {/* Reset camera + screenshot buttons — bottom right */}
+      {!isLoading && <ViewerToolbar />}
+
       {/* R3F Canvas */}
       <ViewerErrorBoundary>
         <Canvas
           camera={{ position: [0, 2, 5], fov: 45 }}
           shadows="percentage"
-          gl={{ antialias: true, alpha: false }}
+          gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}
           style={{ background: '#09090b' }}
         >
           <Suspense fallback={null}>

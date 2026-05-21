@@ -2,6 +2,23 @@ import { Project, Category } from '@/types';
 
 export const projects: Project[] = [
   {
+    id: 'escena-cafe',
+    title: 'Escena Café',
+    description:
+      'Escena completa de una cafetería. Ambiente interior con iluminación cálida, mobiliario detallado y materiales PBR.',
+    category: 'environment',
+    thumbnail: '/thumbnails/Cafe.png',
+    modelPath: '/models/EscenaCafe35.glb',
+    tags: ['environment', 'interior', 'cafe', 'architectural', 'PBR'],
+    year: 2025,
+    software: ['Blender'],
+    defaultScene: {
+      environment: 'apartment',
+      ambientIntensity: 0.6,
+      directionalIntensity: 0.8,
+    },
+  },
+  {
     id: 'cafe-lamp',
     title: 'Café Lamp',
     description:

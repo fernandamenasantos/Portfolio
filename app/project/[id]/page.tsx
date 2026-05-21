@@ -46,7 +46,7 @@ export default function ProjectPage({ params }: Props) {
   ].filter((t) => t.show);
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden" style={{ background: 'var(--bg-base)' }}>
+    <div className="h-[calc(100vh-3.5rem)] flex flex-col overflow-hidden" style={{ background: 'var(--bg-base)' }}>
       {/* Top bar */}
       <header
         className="shrink-0 flex items-center justify-between px-6 py-3 backdrop-blur-sm z-10"

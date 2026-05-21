@@ -1,7 +1,8 @@
 'use client';
 
-import { Suspense } from 'react';
-import { OrbitControls, Environment, ContactShadows } from '@react-three/drei';
+import { useEffect, Suspense } from 'react';
+import { OrbitControls, Environment, ContactShadows, Bounds, useBounds } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
 import { useViewerStore } from '@/store/viewerStore';
 import InteractiveModel from './InteractiveModel';
 import { MeshInfo } from '@/types';
@@ -11,16 +12,37 @@ interface Props {
   meshInfo?: Record<string, MeshInfo>;
 }
 
+function BoundsResetter() {
+  const { cameraResetKey } = useViewerStore();
+  const bounds = useBounds();
+  useEffect(() => {
+    if (!cameraResetKey) return;
+    bounds.refresh().fit();
+  }, [cameraResetKey, bounds]);
+  return null;
+}
+
+function ScreenshotHandler() {
+  const { screenshotKey } = useViewerStore();
+  const { gl } = useThree();
+  useEffect(() => {
+    if (!screenshotKey) return;
+    const dataURL = gl.domElement.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = dataURL;
+    a.download = 'render.png';
+    a.click();
+  }, [screenshotKey, gl]);
+  return null;
+}
+
 export default function Scene({ modelPath, meshInfo }: Props) {
   const { scene } = useViewerStore();
 
   return (
     <>
-      {/* Camera controls */}
       <OrbitControls
         makeDefault
-        minDistance={1}
-        maxDistance={20}
         enablePan
         enableZoom
         enableRotate
@@ -28,7 +50,8 @@ export default function Scene({ modelPath, meshInfo }: Props) {
         enableDamping
       />
 
-      {/* Lighting */}
+      <ScreenshotHandler />
+
       <ambientLight intensity={scene.ambientIntensity} />
       <directionalLight
         position={[5, 8, 5]}
@@ -38,10 +61,8 @@ export default function Scene({ modelPath, meshInfo }: Props) {
       />
       <directionalLight position={[-5, 3, -5]} intensity={scene.directionalIntensity * 0.3} />
 
-      {/* HDRI Environment */}
       <Environment preset={scene.environment} background={scene.background} />
 
-      {/* Ground shadow */}
       <ContactShadows
         position={[0, -1.5, 0]}
         opacity={0.5}
@@ -50,10 +71,12 @@ export default function Scene({ modelPath, meshInfo }: Props) {
         far={4}
       />
 
-      {/* Model */}
-      <Suspense fallback={null}>
-        <InteractiveModel modelPath={modelPath} meshInfo={meshInfo} />
-      </Suspense>
+      <Bounds fit clip observe margin={1.2}>
+        <BoundsResetter />
+        <Suspense fallback={null}>
+          <InteractiveModel modelPath={modelPath} meshInfo={meshInfo} />
+        </Suspense>
+      </Bounds>
     </>
   );
 }
