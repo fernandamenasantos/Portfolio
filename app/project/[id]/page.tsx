@@ -18,7 +18,7 @@ const ModelViewer = dynamic(() => import('@/components/viewer/ModelViewer'), {
   ),
 });
 
-type SidebarTab = 'info' | 'parts' | 'photos';
+type SidebarTab = 'info' | 'parts' | 'photos' | 'props';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -34,6 +34,7 @@ export default function ProjectPage({ params }: Props) {
 
   const hasParts = project.meshInfo && Object.keys(project.meshInfo).length > 0;
   const hasPhotos = (project.moodboard?.length ?? 0) + (project.turnaround?.length ?? 0) > 0;
+  const hasProps = (project.relatedProjects?.length ?? 0) > 0;
   const carouselImages = project.images?.length
     ? project.images
     : [...(project.turnaround ?? []), ...(project.moodboard ?? [])];
@@ -41,6 +42,7 @@ export default function ProjectPage({ params }: Props) {
 
   const tabs: { id: SidebarTab; label: string; show: boolean }[] = [
     { id: 'info'   as SidebarTab, label: 'Info',   show: true },
+    { id: 'props'  as SidebarTab, label: 'Props',  show: !!hasProps },
     { id: 'parts'  as SidebarTab, label: 'Parts',  show: !!hasParts },
     { id: 'photos' as SidebarTab, label: 'Photos', show: !!hasPhotos },
   ].filter((t) => t.show);
@@ -126,6 +128,11 @@ export default function ProjectPage({ params }: Props) {
               {activeTab === 'info' && (
                 <motion.div key="info" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="p-6">
                   <InfoTab project={project} />
+                </motion.div>
+              )}
+              {activeTab === 'props' && (
+                <motion.div key="props" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="p-4">
+                  <PropsTab projectIds={project.relatedProjects!} />
                 </motion.div>
               )}
               {activeTab === 'parts' && (
@@ -222,6 +229,49 @@ function InfoTab({ project }: { project: NonNullable<ReturnType<typeof getProjec
             <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{label}</span>
             <span className="text-xs capitalize" style={{ color: 'var(--text-secondary)' }}>{value}</span>
           </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// ─── Props Tab ────────────────────────────────────────────────────────────────
+
+function PropsTab({ projectIds }: { projectIds: string[] }) {
+  const related = projectIds
+    .map((id) => getProjectById(id))
+    .filter((p): p is NonNullable<ReturnType<typeof getProjectById>> => !!p);
+
+  return (
+    <>
+      <p className="text-xs uppercase tracking-widest mb-4 px-2" style={{ color: 'var(--text-muted)' }}>
+        Props · {related.length} modelos
+      </p>
+      <div className="space-y-2">
+        {related.map((proj) => (
+          <Link
+            key={proj.id}
+            href={`/project/${proj.id}`}
+            className="flex items-center gap-3 p-2.5 rounded-lg transition-all group"
+            style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' }}
+            onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--accent)')}
+            onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--border-subtle)')}
+          >
+            <div className="w-14 h-10 rounded overflow-hidden shrink-0 bg-zinc-800">
+              <img src={proj.thumbnail} alt={proj.title} className="w-full h-full object-cover" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-medium truncate" style={{ color: 'var(--text-primary)' }}>
+                {proj.title}
+              </p>
+              <p className="text-[10px] font-mono mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                {proj.modelPath ? '3D viewer' : proj.category}
+              </p>
+            </div>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style={{ color: 'var(--text-muted)', flexShrink: 0 }}>
+              <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
         ))}
       </div>
     </>

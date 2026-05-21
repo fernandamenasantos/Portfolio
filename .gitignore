@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large 3D models (>50MB — must be compressed with Draco before committing)
+public/models/EscenaCafe35.glb

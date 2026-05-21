@@ -42,4 +42,5 @@ export interface Project {
   software: string[];
   meshInfo?: Record<string, MeshInfo>;
   defaultScene?: Partial<SceneConfig>;
+  relatedProjects?: string[];
 }
