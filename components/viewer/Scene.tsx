@@ -71,7 +71,7 @@ export default function Scene({ modelPath, meshInfo }: Props) {
         far={4}
       />
 
-      <Bounds fit clip observe margin={1.2}>
+      <Bounds fit clip margin={1.2}>
         <BoundsResetter />
         <Suspense fallback={null}>
           <InteractiveModel modelPath={modelPath} meshInfo={meshInfo} />

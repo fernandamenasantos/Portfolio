@@ -208,6 +208,7 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
 
   const handlePointerOver = useCallback(
     (e: ThreeEvent<PointerEvent>) => {
+      if (e.buttons !== 0) return;
       e.stopPropagation();
       const name = e.object.name;
       if (name === hoveredMesh) return;
@@ -227,6 +228,7 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
 
   const handlePointerOut = useCallback(
     (e: ThreeEvent<PointerEvent>) => {
+      if (e.buttons !== 0) return;
       e.stopPropagation();
       resetMeshHighlight(e.object.name);
       setHoveredMesh(null);
