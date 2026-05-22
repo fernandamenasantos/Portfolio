@@ -89,7 +89,13 @@ export default function ProjectPage({ params }: Props) {
           {project.modelPath ? (
             <ModelViewer project={project} />
           ) : (
-            <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${project.thumbnail})` }} />
+            <div className="w-full h-full flex items-center justify-center" style={{ background: '#040408' }}>
+              <img
+                src={project.thumbnail}
+                alt={project.title}
+                className="max-w-full max-h-full object-contain"
+              />
+            </div>
           )}
         </div>
 

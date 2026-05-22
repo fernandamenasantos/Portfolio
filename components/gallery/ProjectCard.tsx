@@ -142,10 +142,10 @@ export default function ProjectCard({ project, index, featured = false, variant 
           }`}
         >
           <div
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 bg-contain bg-center bg-no-repeat transition-transform duration-500 group-hover:scale-105"
             style={{
               backgroundImage: `url(${project.thumbnail})`,
-              backgroundColor: '#1a1a2e',
+              backgroundColor: '#08080e',
             }}
           />
 
