@@ -13,12 +13,23 @@ interface Props {
 }
 
 function BoundsResetter() {
-  const { cameraResetKey } = useViewerStore();
+  const { cameraResetKey, isLoading } = useViewerStore();
   const bounds = useBounds();
+
+  // Manual reset button
   useEffect(() => {
     if (!cameraResetKey) return;
     bounds.refresh().fit();
   }, [cameraResetKey, bounds]);
+
+  // Auto-fit once the model finishes loading — rAF ensures the primitive
+  // is committed to the scene graph before we measure bounds
+  useEffect(() => {
+    if (isLoading) return;
+    const id = requestAnimationFrame(() => { bounds.refresh().fit(); });
+    return () => cancelAnimationFrame(id);
+  }, [isLoading, bounds]);
+
   return null;
 }
 
@@ -46,7 +57,7 @@ export default function Scene({ modelPath, meshInfo }: Props) {
         enablePan
         enableZoom
         enableRotate
-        dampingFactor={0.05}
+        dampingFactor={0.1}
         enableDamping
       />
 
