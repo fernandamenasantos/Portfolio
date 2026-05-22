@@ -18,90 +18,108 @@ export default function ProjectCard({ project, index, featured = false, variant 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="group relative"
+        className="group"
       >
         <Link href={`/project/${project.id}`}>
           <div
-            className="relative overflow-hidden rounded-2xl cursor-pointer aspect-[4/3] sm:aspect-[16/9]"
-            style={{ background: '#0d0d14' }}
+            className="rounded-2xl overflow-hidden flex flex-col sm:flex-row cursor-pointer transition-all duration-300"
+            style={{
+              background: '#07070c',
+              border: '1px solid var(--border-subtle)',
+              boxShadow: 'group-hover:0 0 0 1px rgba(139,92,246,0.4)',
+            }}
           >
-            {/* Thumbnail */}
+            {/* Left — info panel */}
             <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: `url(${project.thumbnail})` }}
-            />
-
-            {/* Always-visible gradient at bottom */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-            {/* Hover: violet border glow */}
-            <div
-              className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-              style={{ boxShadow: 'inset 0 0 0 1.5px rgba(139,92,246,0.5)' }}
-            />
-
-            {/* Top-left: category badge */}
-            <div
-              className="absolute top-4 left-4 backdrop-blur-sm border text-xs px-2.5 py-1 rounded-lg font-medium capitalize"
-              style={{
-                borderColor: 'color-mix(in srgb, var(--accent) 40%, transparent)',
-                color: 'var(--accent)',
-                background: 'rgba(0,0,0,0.4)',
-              }}
+              className="w-full sm:w-[360px] shrink-0 flex flex-col justify-between p-7 sm:p-9 order-2 sm:order-1"
+              style={{ borderTop: '1px solid var(--border-subtle)' }}
             >
-              {project.category}
-            </div>
-
-            {/* Top-right: 3D or Props badge */}
-            {project.modelPath && (
-              <div className="absolute top-4 right-4 backdrop-blur-sm border border-white/20 text-white/80 text-[10px] px-2 py-1 rounded-md font-mono tracking-widest">
-                3D
-              </div>
-            )}
-            {!project.modelPath && project.relatedProjects && project.relatedProjects.length > 0 && (
-              <div className="absolute top-4 right-4 backdrop-blur-sm border border-white/20 text-white/80 text-[10px] px-2 py-1 rounded-md font-mono tracking-widest">
-                {project.relatedProjects.length} props
-              </div>
-            )}
-
-            {/* Bottom info — always visible */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
               <div>
-                <p
-                  className="text-white/50 text-xs font-mono tracking-widest uppercase mb-2"
-                >
-                  Featured Work
-                </p>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="h-px w-8" style={{ background: 'var(--accent)' }} />
+                  <p
+                    className="text-xs font-mono tracking-widest uppercase"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Featured Work
+                  </p>
+                </div>
+
                 <h2
-                  className="text-white font-bold leading-tight tracking-tight"
+                  className="font-bold leading-tight tracking-tight"
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(1.6rem, 3.5vw, 2.8rem)',
+                    fontSize: 'clamp(1.75rem, 2.5vw, 2.4rem)',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   {project.title}
                 </h2>
-                <p className="text-white/60 text-sm mt-2 max-w-lg leading-snug line-clamp-2 hidden sm:block">
+
+                <p className="text-sm mt-3 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {project.description}
                 </p>
-                <div className="flex gap-2 mt-3 flex-wrap">
+
+                <div className="flex flex-wrap gap-1.5 mt-5">
                   {project.tags.slice(0, 4).map((tag) => (
-                    <span key={tag} className="text-white/35 text-xs font-mono">
+                    <span
+                      key={tag}
+                      className="text-xs font-mono px-2 py-0.5 rounded"
+                      style={{
+                        color: 'var(--text-secondary)',
+                        border: '1px solid var(--border-medium)',
+                      }}
+                    >
                       #{tag}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* CTA arrow */}
-              <div
-                className="shrink-0 ml-6 w-11 h-11 rounded-full flex items-center justify-center border border-white/20 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300"
-                style={{ background: 'var(--accent)' }}
-              >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+              <div className="mt-8 pt-6" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{project.year}</span>
+                    <span style={{ color: 'var(--border-medium)' }}>·</span>
+                    <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{project.software[0]}</span>
+                    {project.relatedProjects && project.relatedProjects.length > 0 && (
+                      <>
+                        <span style={{ color: 'var(--border-medium)' }}>·</span>
+                        <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                          {project.relatedProjects.length} props
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <div
+                    className="flex items-center gap-2 text-sm font-medium transition-all duration-200 group-hover:gap-3"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Explore
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            {/* Right — image, natural aspect ratio, no crop */}
+            <div
+              className="flex-1 flex items-center justify-center order-1 sm:order-2 overflow-hidden"
+              style={{
+                background: '#040408',
+                borderLeft: '1px solid var(--border-subtle)',
+                minHeight: '280px',
+              }}
+            >
+              <img
+                src={project.thumbnail}
+                alt={project.title}
+                className="max-w-full max-h-[70vh] w-auto h-auto transition-transform duration-700 group-hover:scale-[1.03]"
+                style={{ display: 'block' }}
+              />
             </div>
           </div>
         </Link>
