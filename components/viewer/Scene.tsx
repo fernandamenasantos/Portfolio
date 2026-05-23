@@ -57,8 +57,11 @@ export default function Scene({ modelPath, meshInfo }: Props) {
         enablePan
         enableZoom
         enableRotate
-        dampingFactor={0.1}
         enableDamping
+        dampingFactor={0.05}
+        rotateSpeed={0.55}
+        zoomSpeed={0.7}
+        panSpeed={0.6}
       />
 
       <ScreenshotHandler />

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Project } from '@/types';
 
@@ -12,6 +13,32 @@ interface Props {
 }
 
 export default function ProjectCard({ project, index, featured = false, variant = 'default' }: Props) {
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const [tiltTransform, setTiltTransform] = useState('perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
+  const [tiltTransition, setTiltTransition] = useState('transform 0.4s ease');
+  const [highlight, setHighlight] = useState({ x: 50, y: 50, visible: false });
+
+  const maxAngle = variant === 'hero' ? 6 : 12;
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const el = tiltRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    setTiltTransform(
+      `perspective(900px) rotateX(${(y - 0.5) * -maxAngle}deg) rotateY(${(x - 0.5) * maxAngle}deg) scale3d(1.015,1.015,1.015)`
+    );
+    setTiltTransition('transform 0.1s ease');
+    setHighlight({ x: x * 100, y: y * 100, visible: true });
+  }
+
+  function handleMouseLeave() {
+    setTiltTransform('perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
+    setTiltTransition('transform 0.45s ease');
+    setHighlight((h) => ({ ...h, visible: false }));
+  }
+
   if (variant === 'hero') {
     return (
       <motion.div
@@ -20,15 +47,32 @@ export default function ProjectCard({ project, index, featured = false, variant 
         transition={{ duration: 0.5, ease: 'easeOut' }}
         className="group"
       >
+        <div
+          ref={tiltRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{ transform: tiltTransform, transition: tiltTransition, transformStyle: 'preserve-3d', willChange: 'transform' }}
+        >
         <Link href={`/project/${project.id}`}>
           <div
-            className="rounded-2xl overflow-hidden flex flex-col sm:flex-row cursor-pointer transition-all duration-300"
+            className="rounded-2xl overflow-hidden flex flex-col sm:flex-row cursor-pointer transition-all duration-300 relative"
             style={{
               background: '#07070c',
               border: '1px solid var(--border-subtle)',
-              boxShadow: 'group-hover:0 0 0 1px rgba(139,92,246,0.4)',
             }}
           >
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: `radial-gradient(circle at ${highlight.x}% ${highlight.y}%, rgba(139,92,246,0.18) 0%, rgba(255,255,255,0.03) 45%, transparent 70%)`,
+                opacity: highlight.visible ? 1 : 0,
+                transition: 'opacity 0.25s ease',
+                pointerEvents: 'none',
+                zIndex: 5,
+                borderRadius: 'inherit',
+              }}
+            />
             {/* Left — info panel */}
             <div
               className="w-full sm:w-[360px] shrink-0 flex flex-col justify-between p-7 sm:p-9 order-2 sm:order-1"
@@ -123,6 +167,7 @@ export default function ProjectCard({ project, index, featured = false, variant 
             </div>
           </div>
         </Link>
+        </div>
       </motion.div>
     );
   }
@@ -135,12 +180,30 @@ export default function ProjectCard({ project, index, featured = false, variant 
       transition={{ duration: 0.4, delay: index * 0.07, ease: 'easeOut' }}
       className="group relative"
     >
+      <div
+        ref={tiltRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ transform: tiltTransform, transition: tiltTransition, transformStyle: 'preserve-3d', willChange: 'transform' }}
+      >
       <Link href={`/project/${project.id}`}>
         <div
           className={`relative overflow-hidden rounded-xl bg-zinc-900 cursor-pointer ${
             featured ? 'aspect-[16/9]' : 'aspect-[4/3]'
           }`}
         >
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: `radial-gradient(circle at ${highlight.x}% ${highlight.y}%, rgba(139,92,246,0.22) 0%, rgba(255,255,255,0.04) 45%, transparent 70%)`,
+              opacity: highlight.visible ? 1 : 0,
+              transition: 'opacity 0.25s ease',
+              pointerEvents: 'none',
+              zIndex: 10,
+              borderRadius: 'inherit',
+            }}
+          />
           <div
             className="absolute inset-0 bg-contain bg-center bg-no-repeat transition-transform duration-500 group-hover:scale-105"
             style={{
@@ -202,6 +265,7 @@ export default function ProjectCard({ project, index, featured = false, variant 
           </div>
         </div>
       </Link>
+      </div>
     </motion.div>
   );
 }

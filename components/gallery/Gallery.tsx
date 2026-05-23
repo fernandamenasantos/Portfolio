@@ -9,6 +9,23 @@ import { CATEGORIES, getFilterPillStyle } from './filterStyles';
 
 export { CATEGORIES, getFilterPillStyle };
 
+const nameContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.045, delayChildren: 0.05 },
+  },
+};
+
+const letterVariants = {
+  hidden: { opacity: 0, y: 12, filter: 'blur(8px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as const },
+  },
+};
+
 function Gallery() {
   const [activeCategory, setActiveCategory] = useState<Category>('all');
   const allProjects = getProjectsByCategory(activeCategory);
@@ -27,32 +44,44 @@ function Gallery() {
     >
       <div className="max-w-7xl mx-auto pt-16 pb-8">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h1
+        <div>
+          <motion.h1
+            variants={nameContainerVariants}
+            initial="hidden"
+            animate="visible"
             className="font-bold leading-none tracking-tight"
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(3rem, 6vw, 5rem)',
             }}
           >
-            <span style={{ color: 'var(--text-primary)' }}>Fernanda</span>
-            <br />
-            <span style={{ color: 'var(--text-primary)' }}>Mena</span>
-            <span
+            {"Fernanda".split("").map((char, i) => (
+              <motion.span
+                key={i}
+                variants={letterVariants}
+                style={{ display: 'inline-block', color: 'var(--text-primary)' }}
+              >
+                {char}
+              </motion.span>
+            ))}
+            <motion.span
+              variants={letterVariants}
               style={{
+                display: 'inline-block',
                 color: 'var(--accent)',
                 textShadow: '0 0 30px rgba(139,92,246,0.6), 0 0 60px rgba(139,92,246,0.3)',
               }}
             >
               .
-            </span>
-          </h1>
+            </motion.span>
+          </motion.h1>
 
-          <div className="mt-4 flex items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.55 }}
+            className="mt-4 flex items-center gap-3"
+          >
             <div className="h-0.5 w-10" style={{ background: 'var(--accent)', opacity: 0.8 }} />
             <p
               className="text-sm tracking-widest uppercase"
@@ -64,8 +93,8 @@ function Gallery() {
             >
               3D Artist &amp; World Builder
             </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto">
