@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, Suspense } from 'react';
+import { useEffect, useRef, Suspense } from 'react';
 import { OrbitControls, Environment, ContactShadows, Bounds, useBounds } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import { useViewerStore } from '@/store/viewerStore';
@@ -36,8 +36,11 @@ function BoundsResetter() {
 function ScreenshotHandler() {
   const { screenshotKey } = useViewerStore();
   const { gl } = useThree();
+  // Capture the key at mount time so remounts (new gl) don't re-trigger old screenshots
+  const mountKey = useRef(screenshotKey);
+
   useEffect(() => {
-    if (!screenshotKey) return;
+    if (screenshotKey <= mountKey.current) return;
     const dataURL = gl.domElement.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = dataURL;
