@@ -9,7 +9,7 @@ export const projects: Project[] = [
     category: 'environment',
     thumbnail: '/thumbnails/Cafe.png',
     tags: ['environment', 'interior', 'cafe', 'vintage', 'PBR'],
-    year: 2025,
+    year: 2026,
     software: ['Maya', 'Blender'],
     relatedProjects: ['cafe-lamp', 'silla-cafe'],
   },
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     thumbnail: '/thumbnails/cafe-lamp.jpg',
     modelPath: '/models/cafe-lamp.glb',
     tags: ['prop', 'interior', 'cafe', 'lighting'],
-    year: 2025,
+    year: 2026,
     software: ['Blender'],
     meshInfo: {
       'Lampara1.005': {
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     thumbnail: '/thumbnails/silla-cafe.jpg',
     modelPath: '/models/silla-cafe.glb',
     tags: ['prop', 'furniture', 'interior', 'seating'],
-    year: 2025,
+    year: 2026,
     software: ['Blender'],
     defaultScene: {
       environment: 'studio',
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     thumbnail: '/thumbnails/Sala.jpg',
     modelPath: '/models/Sala.glb',
     tags: ['environment', 'interior', 'sala', 'PBR'],
-    year: 2025,
+    year: 2023,
     software: ['Blender'],
     defaultScene: {
       environment: 'apartment',
