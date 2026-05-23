@@ -7,6 +7,8 @@ interface SelectedMesh {
   position: { x: number; y: number };
 }
 
+export type ShadingMode = 'soft' | 'hard';
+
 interface ViewerState {
   scene: SceneConfig;
   selectedMesh: SelectedMesh | null;
@@ -14,6 +16,7 @@ interface ViewerState {
   isolatedMesh: string | null;   // name of the mesh currently isolated (others hidden)
   isLoading: boolean;
   displayMode: DisplayMode;
+  shadingMode: ShadingMode;
   cameraResetKey: number;
   screenshotKey: number;
 
@@ -27,6 +30,7 @@ interface ViewerState {
   setLoading: (v: boolean) => void;
   applySceneConfig: (config: Partial<SceneConfig>) => void;
   setDisplayMode: (mode: DisplayMode) => void;
+  setShadingMode: (mode: ShadingMode) => void;
   requestCameraReset: () => void;
   requestScreenshot: () => void;
 }
@@ -43,6 +47,7 @@ export const useViewerStore = create<ViewerState>((set) => ({
   isolatedMesh: null,
   isLoading: true,
   displayMode: 'shaded',
+  shadingMode: 'soft',
   cameraResetKey: 0,
   screenshotKey: 0,
 
@@ -70,6 +75,8 @@ export const useViewerStore = create<ViewerState>((set) => ({
     set((s) => ({ scene: { ...s.scene, ...config } })),
 
   setDisplayMode: (displayMode) => set({ displayMode }),
+
+  setShadingMode: (shadingMode) => set({ shadingMode }),
 
   requestCameraReset: () => set((s) => ({ cameraResetKey: s.cameraResetKey + 1 })),
   requestScreenshot: () => set((s) => ({ screenshotKey: s.screenshotKey + 1 })),

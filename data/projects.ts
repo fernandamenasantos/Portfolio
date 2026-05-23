@@ -3,14 +3,14 @@ import { Project, Category } from '@/types';
 export const projects: Project[] = [
   {
     id: 'escena-cafe',
-    title: 'Escena Café',
+    title: 'Cafe Vintage',
     description:
-      'Escena completa de una cafetería. Ambiente interior con iluminación cálida, mobiliario detallado y materiales PBR.',
+      'Escena completa de una cafetería de estilo vintage. Modelado en Maya, iluminación y montaje final en Blender con materiales PBR.',
     category: 'environment',
     thumbnail: '/thumbnails/Cafe.png',
-    tags: ['environment', 'interior', 'cafe', 'architectural', 'PBR'],
+    tags: ['environment', 'interior', 'cafe', 'vintage', 'PBR'],
     year: 2025,
-    software: ['Blender'],
+    software: ['Maya', 'Blender'],
     relatedProjects: ['cafe-lamp', 'silla-cafe'],
   },
   {
@@ -25,26 +25,45 @@ export const projects: Project[] = [
     year: 2025,
     software: ['Blender'],
     meshInfo: {
-      // Replace these keys with the exact mesh names from your GLB file.
-      // You can find them by opening the model in Blender or checking the console
-      // when you click a part in the viewer (it logs the mesh name).
-      'Lamp_Body': {
-        name: 'Body',
-        description: 'Main structural body of the lamp.',
+      'Lampara1.005': {
+        name: 'Lámpara',
+        description: 'Cuerpo principal de la lámpara.',
         material: 'Metal PBR',
-        polycount: '1,240',
       },
-      'Lamp_Shade': {
-        name: 'Shade',
-        description: 'Diffuser shade — frosted glass material.',
+      'Base1.005': {
+        name: 'Base',
+        description: 'Base de soporte inferior.',
+        material: 'Metal PBR',
+      },
+      'CristalAlto21.005': {
+        name: 'Cristal',
+        description: 'Bulbo de vidrio principal.',
         material: 'Glass',
-        polycount: '860',
       },
-      'Lamp_Cable': {
-        name: 'Cable',
-        description: 'Hanging cable and socket.',
-        material: 'Rubber',
-        polycount: '320',
+      'DetallesCristal1.005': {
+        name: 'Detalles cristal',
+        description: 'Elementos decorativos de vidrio.',
+        material: 'Glass',
+      },
+      'Detalle.005': {
+        name: 'Detalle',
+        description: 'Accesorio decorativo metálico.',
+        material: 'Metal PBR',
+      },
+      'EspiralSup1.005': {
+        name: 'Espiral superior',
+        description: 'Espiral decorativa superior.',
+        material: 'Metal PBR',
+      },
+      'EspiralInf1.005': {
+        name: 'Espiral inferior',
+        description: 'Espiral decorativa inferior.',
+        material: 'Metal PBR',
+      },
+      'EspiralPeq1.005': {
+        name: 'Espiral pequeña',
+        description: 'Espiral de detalle intermedia.',
+        material: 'Metal PBR',
       },
     },
     // Add your reference images here.
@@ -76,11 +95,62 @@ export const projects: Project[] = [
     tags: ['prop', 'furniture', 'interior', 'seating'],
     year: 2025,
     software: ['Blender'],
-    // Añade meshInfo si quieres información detallada de las partes al hacer clic.
     defaultScene: {
       environment: 'studio',
       ambientIntensity: 0.6,
       directionalIntensity: 1.2,
+    },
+  },
+  {
+    id: 'ajolote',
+    title: 'Ajolote',
+    description:
+      'Personaje estilizado basado en el ajolote mexicano. Modelado y texturizado con materiales PBR.',
+    category: 'character',
+    thumbnail: '/thumbnails/Ajolote.jpg',
+    modelPath: '/models/Ajolote.glb',
+    tags: ['character', 'stylized', 'creature', 'mexican'],
+    year: 2025,
+    software: ['Blender'],
+    defaultScene: {
+      environment: 'studio',
+      ambientIntensity: 0.6,
+      directionalIntensity: 1.2,
+    },
+  },
+  {
+    id: 'mimikyu',
+    title: 'Mimikyu',
+    description:
+      'Personaje fan-art del Pokémon Mimikyu. Modelado con atención al detalle del diseño original.',
+    category: 'character',
+    thumbnail: '/thumbnails/Mimikyu.jpg',
+    modelPath: '/models/Mimikyu.glb',
+    tags: ['character', 'fanart', 'pokemon', 'stylized'],
+    year: 2025,
+    software: ['Blender'],
+    defaultScene: {
+      environment: 'sunset',
+      ambientIntensity: 0.5,
+      directionalIntensity: 0.9,
+    },
+  },
+  {
+    id: 'sala',
+    title: 'Sala',
+    description:
+      'Escena de sala interior con mobiliario y decoración. Modelado e iluminación completos en Blender con materiales PBR.',
+    category: 'environment',
+    thumbnail: '/thumbnails/Sala.jpg',
+    modelPath: '/models/Sala.glb',
+    tags: ['environment', 'interior', 'sala', 'PBR'],
+    year: 2025,
+    software: ['Blender'],
+    defaultScene: {
+      environment: 'apartment',
+      ambientIntensity: 0.8,
+      directionalIntensity: 0.4,
+      background: true,
     },
   },
 ];

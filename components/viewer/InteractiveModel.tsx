@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { useViewerStore } from '@/store/viewerStore';
 import { MeshInfo } from '@/types';
 import { buildQuadWireframe, QUAD_WIRE_CONFIG } from './buildQuadWireframe';
+import { computePositionSmoothNormals } from './computeSmoothNormals';
 
 interface Props {
   modelPath: string;
@@ -21,6 +22,8 @@ interface OriginalProps {
   color: THREE.Color;
   roughness: number;
   metalness: number;
+  opacity: number;
+  transparent: boolean;
 }
 
 interface WireframeLine {
@@ -39,11 +42,12 @@ function getMat(mesh: THREE.Mesh): THREE.MeshStandardMaterial | null {
 export default function InteractiveModel({ modelPath, meshInfo }: Props) {
   const { scene } = useGLTF(modelPath);
   const { camera, gl } = useThree();
-  const { setSelectedMesh, setHoveredMesh, hoveredMesh, setLoading, displayMode, isolatedMesh } = useViewerStore();
+  const { setSelectedMesh, setHoveredMesh, hoveredMesh, setLoading, displayMode, shadingMode, isolatedMesh } = useViewerStore();
 
   const originalProps = useRef<Map<string, OriginalProps>>(new Map());
   const wireframeLines = useRef<WireframeLine[]>([]);
   const wireframeCache = useRef<Map<string, THREE.BufferGeometry>>(new Map());
+  const geometryVersions = useRef<Map<string, { hard: THREE.BufferGeometry; soft: THREE.BufferGeometry }>>(new Map());
   const [clonedScene, setClonedScene] = useState<THREE.Group | null>(null);
 
   // Update cursor based on hoveredMesh
@@ -66,14 +70,28 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
 
       if (!mesh.name) mesh.name = `mesh_${Math.random().toString(36).slice(2)}`;
 
+      // Build both geometry versions up front so toggling is instant (no recompute)
+      const hardGeo = mesh.geometry.clone();
+      // softGeo: same vertex buffer but with normals re-averaged across all vertices
+      // that share the same 3D position, regardless of UV seams. This is the
+      // position-based equivalent of Blender's "Shade Smooth".
+      const softGeo = hardGeo.clone();
+      computePositionSmoothNormals(softGeo);
+      geometryVersions.current.set(mesh.name, { hard: hardGeo, soft: softGeo });
+      // Start in soft mode (store default)
+      mesh.geometry = softGeo;
+
       const mat = getMat(mesh);
       if (!mat) return;
       const cloned = mat.clone();
+      cloned.flatShading = false;
       mesh.material = cloned;
       originalProps.current.set(mesh.name, {
         color: cloned.color.clone(),
         roughness: cloned.roughness,
         metalness: cloned.metalness,
+        opacity: cloned.opacity,
+        transparent: cloned.transparent,
       });
     });
 
@@ -96,6 +114,11 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
       // Dispose and evict all cached wireframe geometries on unmount
       wireframeCache.current.forEach((geo) => geo.dispose());
       wireframeCache.current.clear();
+      geometryVersions.current.forEach(({ hard, soft }) => {
+        hard.dispose();
+        soft.dispose();
+      });
+      geometryVersions.current.clear();
       clone.traverse((obj) => {
         if (!(obj as THREE.Mesh).isMesh) return;
         const mesh = obj as THREE.Mesh;
@@ -134,6 +157,8 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
           mat.color.copy(orig.color);
           mat.roughness = orig.roughness;
           mat.metalness = orig.metalness;
+          mat.opacity = orig.opacity;
+          mat.transparent = orig.transparent;
         }
       }
 
@@ -164,7 +189,24 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
     };
   }, [displayMode, clonedScene]);
 
-  // Isolate a single mesh — hide all others, show only the isolated one
+  // Swap between pre-built soft/hard geometry versions — no recompute on each toggle
+  useEffect(() => {
+    if (!clonedScene) return;
+    clonedScene.traverse((obj) => {
+      if (!(obj as THREE.Mesh).isMesh) return;
+      const mesh = obj as THREE.Mesh;
+      const mat = getMat(mesh);
+      const versions = geometryVersions.current.get(mesh.name);
+      if (!versions) return;
+      mesh.geometry = shadingMode === 'soft' ? versions.soft : versions.hard;
+      if (mat) {
+        mat.flatShading = shadingMode === 'hard';
+        mat.needsUpdate = true;
+      }
+    });
+  }, [shadingMode, clonedScene]);
+
+  // Isolate a single mesh — ghost all others, full opacity on the focused one
   useEffect(() => {
     if (!clonedScene) return;
     clonedScene.traverse((obj) => {
@@ -172,11 +214,24 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
       const mesh = obj as THREE.Mesh;
       const mat = getMat(mesh);
       if (!mat) return;
+      const orig = originalProps.current.get(mesh.name);
       if (isolatedMesh === null) {
-        // No isolation — restore visibility (display mode effect owns this, just ensure visible)
         mat.visible = displayMode !== 'wireframe';
+        if (orig) {
+          mat.opacity = orig.opacity;
+          mat.transparent = orig.transparent;
+        }
       } else {
-        mat.visible = mesh.name === isolatedMesh;
+        mat.visible = true;
+        if (mesh.name === isolatedMesh) {
+          if (orig) {
+            mat.opacity = orig.opacity;
+            mat.transparent = orig.transparent;
+          }
+        } else {
+          mat.opacity = 0.06;
+          mat.transparent = true;
+        }
       }
     });
   }, [isolatedMesh, clonedScene, displayMode]);

@@ -19,7 +19,7 @@ interface Props {
 export default function ModelViewer({ project }: Props) {
   const {
     isLoading, setLoading, applySceneConfig,
-    setSelectedMesh, setHoveredMesh, setDisplayMode,
+    setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode,
   } = useViewerStore();
 
   useEffect(() => {
@@ -27,10 +27,11 @@ export default function ModelViewer({ project }: Props) {
     setSelectedMesh(null);
     setHoveredMesh(null);
     setDisplayMode('shaded');
+    setShadingMode('soft');
     if (project.defaultScene) {
       applySceneConfig(project.defaultScene);
     }
-  }, [project.id, project.defaultScene, setLoading, setSelectedMesh, setHoveredMesh, setDisplayMode, applySceneConfig]);
+  }, [project.id, project.defaultScene, setLoading, setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode, applySceneConfig]);
 
   if (!project.modelPath) {
     return (
