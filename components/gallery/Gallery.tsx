@@ -50,7 +50,7 @@ function Gallery() {
 
   return (
     <div
-      className="min-h-screen px-6 pb-20 relative"
+      className="min-h-screen px-4 sm:px-6 pb-20 relative"
       style={{
         background:
           'radial-gradient(ellipse 100% 50% at 50% 0%, rgba(139,92,246,0.15) 0%, rgba(139,92,246,0.05) 45%, var(--bg-base) 70%)',

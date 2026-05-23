@@ -75,7 +75,7 @@ export default function ProjectCard({ project, index, featured = false, variant 
             />
             {/* Left — info panel */}
             <div
-              className="w-full sm:w-[360px] shrink-0 flex flex-col justify-between p-7 sm:p-9 order-2 sm:order-1"
+              className="w-full sm:w-[360px] shrink-0 flex flex-col justify-between p-5 sm:p-9 order-2 sm:order-1"
               style={{ borderTop: '1px solid var(--border-subtle)' }}
             >
               <div>
@@ -155,13 +155,13 @@ export default function ProjectCard({ project, index, featured = false, variant 
               style={{
                 background: '#040408',
                 borderLeft: '1px solid var(--border-subtle)',
-                minHeight: '280px',
+                minHeight: '200px',
               }}
             >
               <img
                 src={project.thumbnail}
                 alt={project.title}
-                className="max-w-full max-h-[70vh] w-auto h-auto transition-transform duration-700 group-hover:scale-[1.03]"
+                className="max-w-full max-h-[40vh] sm:max-h-[70vh] w-auto h-auto transition-transform duration-700 group-hover:scale-[1.03]"
                 style={{ display: 'block' }}
               />
             </div>

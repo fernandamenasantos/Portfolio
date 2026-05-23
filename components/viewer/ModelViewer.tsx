@@ -47,9 +47,10 @@ export default function ModelViewer({ project }: Props) {
 
       {/* Hint overlay — centered, only after load */}
       {!isLoading && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-          <p className="text-zinc-600 text-xs font-mono bg-zinc-900/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/5">
-            Drag to rotate · Scroll to zoom · Click a part for info
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[calc(100%-5rem)]">
+          <p className="text-zinc-600 text-xs font-mono bg-zinc-900/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/5 text-center leading-tight">
+            <span className="hidden sm:inline">Drag to rotate · Scroll to zoom · Click a part for info</span>
+            <span className="sm:hidden">Drag · Pinch · Tap</span>
           </p>
         </div>
       )}
