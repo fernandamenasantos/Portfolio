@@ -51,12 +51,12 @@ export default function ProjectPage({ params }: Props) {
     <div className="h-[calc(100vh-3.5rem)] flex flex-col overflow-hidden" style={{ background: 'var(--bg-base)' }}>
       {/* Top bar */}
       <header
-        className="shrink-0 flex items-center justify-between px-6 py-3 backdrop-blur-sm z-10"
+        className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2 sm:py-3 backdrop-blur-sm z-10"
         style={{ borderBottom: '1px solid var(--border-subtle)', background: 'rgba(8,8,8,0.85)' }}
       >
         <Link
           href="/"
-          className="flex items-center gap-2 text-sm transition-colors"
+          className="flex items-center gap-2 text-sm transition-colors shrink-0"
           style={{ color: 'var(--text-muted)' }}
           onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
           onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
@@ -67,13 +67,18 @@ export default function ProjectPage({ params }: Props) {
           Portfolio
         </Link>
 
-        <div className="flex items-center gap-3">
+        {/* Center breadcrumb — hidden on mobile */}
+        <div className="hidden sm:flex items-center gap-3">
           <span className="text-xs capitalize" style={{ color: 'var(--text-muted)' }}>{project.category}</span>
           <span style={{ color: 'var(--border-medium)' }}>·</span>
           <span className="font-medium text-sm" style={{ color: 'var(--text-primary)' }}>{project.title}</span>
         </div>
+        {/* Mobile: just the title */}
+        <span className="sm:hidden font-medium text-sm truncate mx-3" style={{ color: 'var(--text-primary)' }}>
+          {project.title}
+        </span>
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 shrink-0">
           {project.software.map((sw) => (
             <span key={sw} className="text-xs px-2 py-0.5 rounded" style={{ color: 'var(--text-muted)', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' }}>
               {sw}
@@ -83,9 +88,9 @@ export default function ProjectPage({ params }: Props) {
       </header>
 
       {/* Main layout */}
-      <div className="flex-1 flex overflow-hidden min-h-0">
-        {/* 3D Viewport */}
-        <div className="flex-1 relative">
+      <div className="flex-1 flex flex-col sm:flex-row overflow-hidden min-h-0">
+        {/* 3D Viewport — tiny strip on mobile, full panel on desktop */}
+        <div className="h-[55vh] sm:h-auto sm:flex-1 relative shrink-0">
           {project.modelPath ? (
             <ModelViewer project={project} />
           ) : (
@@ -99,13 +104,13 @@ export default function ProjectPage({ params }: Props) {
           )}
         </div>
 
-        {/* Sidebar */}
+        {/* Sidebar — full width on mobile, fixed 288px on desktop */}
         <motion.aside
           initial={{ x: 40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="w-72 shrink-0 flex flex-col overflow-hidden"
-          style={{ borderLeft: '1px solid var(--border-subtle)', background: 'var(--bg-base)' }}
+          className="flex-1 sm:flex-none w-full sm:w-72 shrink-0 flex flex-col overflow-hidden border-t sm:border-t-0 sm:border-l"
+          style={{ borderColor: 'var(--border-subtle)', background: 'var(--bg-base)' }}
         >
           {/* Tab bar */}
           <div className="shrink-0 flex" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
