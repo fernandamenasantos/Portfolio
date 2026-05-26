@@ -28,9 +28,7 @@ export default function ModelViewer({ project }: Props) {
     setHoveredMesh(null);
     setDisplayMode('shaded');
     setShadingMode('soft');
-    if (project.defaultScene) {
-      applySceneConfig(project.defaultScene);
-    }
+    applySceneConfig({ background: false, ...(project.defaultScene ?? {}) });
   }, [project.id, project.defaultScene, setLoading, setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode, applySceneConfig]);
 
   if (!project.modelPath) {
@@ -70,7 +68,7 @@ export default function ModelViewer({ project }: Props) {
           style={{ background: '#09090b' }}
         >
           <Suspense fallback={null}>
-            <Scene modelPath={project.modelPath} meshInfo={project.meshInfo} />
+            <Scene modelPath={project.modelPath} meshInfo={project.meshInfo} materialOverrides={project.materialOverrides} />
           </Suspense>
         </Canvas>
       </ViewerErrorBoundary>

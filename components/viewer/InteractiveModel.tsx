@@ -1,17 +1,18 @@
-'use client';
+﻿'use client';
 
 import { useRef, useEffect, useLayoutEffect, useCallback, useState } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { useThree, ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useViewerStore } from '@/store/viewerStore';
-import { MeshInfo } from '@/types';
+import { MeshInfo, MaterialOverride, MaterialOverrides } from '@/types';
 import { buildQuadWireframe, QUAD_WIRE_CONFIG } from './buildQuadWireframe';
 import { computePositionSmoothNormals } from './computeSmoothNormals';
 
 interface Props {
   modelPath: string;
   meshInfo?: Record<string, MeshInfo>;
+  materialOverrides?: MaterialOverrides;
 }
 
 const HIGHLIGHT_COLOR = new THREE.Color('#a855f7');
@@ -24,6 +25,7 @@ interface OriginalProps {
   metalness: number;
   opacity: number;
   transparent: boolean;
+  map: THREE.Texture | null;
 }
 
 interface WireframeLine {
@@ -39,7 +41,7 @@ function getMat(mesh: THREE.Mesh): THREE.MeshStandardMaterial | null {
     : null;
 }
 
-export default function InteractiveModel({ modelPath, meshInfo }: Props) {
+export default function InteractiveModel({ modelPath, meshInfo, materialOverrides }: Props) {
   const { scene } = useGLTF(modelPath);
   const { camera, gl } = useThree();
   const { setSelectedMesh, setHoveredMesh, hoveredMesh, setLoading, displayMode, shadingMode, isolatedMesh } = useViewerStore();
@@ -92,8 +94,55 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
         metalness: cloned.metalness,
         opacity: cloned.opacity,
         transparent: cloned.transparent,
+        map: cloned.map,
       });
     });
+
+    // Apply per-project material overrides (color, roughness, metalness, opacity)
+    // Overrides update originalProps so shaded mode restores the overridden values.
+    if (materialOverrides) {
+      clone.traverse((obj) => {
+        if (!(obj as THREE.Mesh).isMesh) return;
+        const mesh = obj as THREE.Mesh;
+        const mat = getMat(mesh);
+        if (!mat) return;
+
+        const physMat = mat as THREE.MeshPhysicalMaterial;
+        const isGlass =
+          mat.transparent ||
+          (physMat.isMeshPhysicalMaterial && physMat.transmission > 0);
+
+        let override: MaterialOverride | undefined =
+          materialOverrides.byMesh?.[mesh.name];
+        if (!override) override = isGlass ? materialOverrides.transparent : materialOverrides.opaque;
+        if (!override) return;
+
+        if (override.color !== undefined) mat.color.set(override.color);
+        if (override.roughness !== undefined) mat.roughness = override.roughness;
+        if (override.metalness !== undefined) mat.metalness = override.metalness;
+        if (override.opacity !== undefined) mat.opacity = override.opacity;
+        if (override.transparent !== undefined) mat.transparent = override.transparent;
+        mat.needsUpdate = true;
+
+        const orig = originalProps.current.get(mesh.name);
+        if (orig) {
+          if (override.color !== undefined) orig.color = mat.color.clone();
+          if (override.roughness !== undefined) orig.roughness = override.roughness;
+          if (override.metalness !== undefined) orig.metalness = override.metalness;
+          if (override.opacity !== undefined) orig.opacity = override.opacity;
+          if (override.transparent !== undefined) orig.transparent = override.transparent;
+        }
+
+        if (override.map !== undefined) {
+          new THREE.TextureLoader().load(override.map, (texture) => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            mat.map = texture;
+            mat.needsUpdate = true;
+            if (orig) orig.map = texture;
+          });
+        }
+      });
+    }
 
     // Auto-center: shift origin to bounding-box center so camera always frames the model
     const box = new THREE.Box3().setFromObject(clone);
@@ -159,6 +208,7 @@ export default function InteractiveModel({ modelPath, meshInfo }: Props) {
           mat.metalness = orig.metalness;
           mat.opacity = orig.opacity;
           mat.transparent = orig.transparent;
+          mat.map = orig.map;
         }
       }
 

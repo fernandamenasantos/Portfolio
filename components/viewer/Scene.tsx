@@ -5,11 +5,12 @@ import { OrbitControls, Environment, ContactShadows, Bounds, useBounds } from '@
 import { useThree } from '@react-three/fiber';
 import { useViewerStore } from '@/store/viewerStore';
 import InteractiveModel from './InteractiveModel';
-import { MeshInfo } from '@/types';
+import { MeshInfo, MaterialOverrides } from '@/types';
 
 interface Props {
   modelPath: string;
   meshInfo?: Record<string, MeshInfo>;
+  materialOverrides?: MaterialOverrides;
 }
 
 function BoundsResetter() {
@@ -50,7 +51,7 @@ function ScreenshotHandler() {
   return null;
 }
 
-export default function Scene({ modelPath, meshInfo }: Props) {
+export default function Scene({ modelPath, meshInfo, materialOverrides }: Props) {
   const { scene } = useViewerStore();
 
   return (
@@ -91,7 +92,7 @@ export default function Scene({ modelPath, meshInfo }: Props) {
       <Bounds fit clip margin={1.2}>
         <BoundsResetter />
         <Suspense fallback={null}>
-          <InteractiveModel modelPath={modelPath} meshInfo={meshInfo} />
+          <InteractiveModel modelPath={modelPath} meshInfo={meshInfo} materialOverrides={materialOverrides} />
         </Suspense>
       </Bounds>
     </>

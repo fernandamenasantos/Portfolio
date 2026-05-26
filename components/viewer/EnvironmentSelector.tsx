@@ -76,14 +76,15 @@ export default function EnvironmentSelector() {
             <div className="flex items-center justify-between mb-4">
               <span className="text-zinc-400 text-xs">Show background</span>
               <button
+                type="button"
                 onClick={toggleBackground}
-                className={`w-9 h-5 rounded-full transition-colors relative ${
+                className={`w-10 h-5 rounded-full transition-colors relative ${
                   scene.background ? 'bg-violet-600' : 'bg-zinc-700'
                 }`}
               >
                 <span
-                  className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${
-                    scene.background ? 'translate-x-4' : 'translate-x-0.5'
+                  className={`absolute top-0.5 left-0 w-4 h-4 bg-white rounded-full shadow transition-transform ${
+                    scene.background ? 'translate-x-5' : 'translate-x-0.5'
                   }`}
                 />
               </button>

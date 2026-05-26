@@ -8,6 +8,21 @@ export interface MeshInfo {
   polycount?: string;
 }
 
+export interface MaterialOverride {
+  color?: string;
+  roughness?: number;
+  metalness?: number;
+  opacity?: number;
+  transparent?: boolean;
+  map?: string;
+}
+
+export interface MaterialOverrides {
+  byMesh?: Record<string, MaterialOverride>;
+  transparent?: MaterialOverride;
+  opaque?: MaterialOverride;
+}
+
 export interface SceneConfig {
   environment: EnvironmentPreset;
   ambientIntensity: number;
@@ -41,6 +56,7 @@ export interface Project {
   year: number;
   software: string[];
   meshInfo?: Record<string, MeshInfo>;
+  materialOverrides?: MaterialOverrides;
   defaultScene?: Partial<SceneConfig>;
   relatedProjects?: string[];
 }
