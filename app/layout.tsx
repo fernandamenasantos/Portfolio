@@ -23,6 +23,10 @@ export const metadata: Metadata = {
   title: "Fer · 3D Artist Portfolio",
   description: "3D Artist specializing in character design, environments and props.",
   metadataBase: new URL('https://www.fernandamena.com'),
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+  },
   openGraph: {
     title: "Fer · 3D Artist Portfolio",
     description: "3D Artist specializing in character design, environments and props.",
