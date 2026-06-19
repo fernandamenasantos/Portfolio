@@ -21,7 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Fer · 3D Artist Portfolio",
-  description: "3D Artist specializing in character design, environments and props.",
+  description: "3D Artist specializing in stylized, game-ready props, environments and characters — modeled in Blender & Maya with PBR materials.",
   metadataBase: new URL('https://www.fernandamena.com'),
   icons: {
     icon: '/favicon.ico',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Fer · 3D Artist Portfolio",
-    description: "3D Artist specializing in character design, environments and props.",
+    description: "3D Artist specializing in stylized, game-ready props, environments and characters — modeled in Blender & Maya with PBR materials.",
     url: 'https://www.fernandamena.com',
     siteName: "Fer · 3D Artist Portfolio",
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Fer 3D Artist Portfolio' }],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Fer · 3D Artist Portfolio",
-    description: "3D Artist specializing in character design, environments and props.",
+    description: "3D Artist specializing in stylized, game-ready props, environments and characters — modeled in Blender & Maya with PBR materials.",
     images: ['/og-image.png'],
   },
 };

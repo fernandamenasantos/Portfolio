@@ -47,7 +47,7 @@ export default function Nav() {
         <a
           href="mailto:0243868@up.edu.mx"
           className="text-zinc-400 hover:text-violet-400 transition-colors p-1.5"
-          aria-label="Enviar email"
+          aria-label="Send email"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <rect width="20" height="16" x="2" y="4" rx="2" />

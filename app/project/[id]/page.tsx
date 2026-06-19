@@ -93,6 +93,20 @@ export default function ProjectPage({ params }: Props) {
         <div className="h-[55vh] sm:h-auto sm:flex-1 relative shrink-0">
           {project.modelPath ? (
             <ModelViewer project={project} />
+          ) : project.video ? (
+            <div className="w-full h-full flex items-center justify-center" style={{ background: '#040408' }}>
+              <video
+                src={project.video}
+                poster={project.thumbnail}
+                aria-label={project.title}
+                controls
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="max-w-full max-h-full object-contain"
+              />
+            </div>
           ) : (
             <div className="w-full h-full flex items-center justify-center" style={{ background: '#040408' }}>
               <img
@@ -256,7 +270,7 @@ function PropsTab({ projectIds }: { projectIds: string[] }) {
   return (
     <>
       <p className="text-xs uppercase tracking-widest mb-4 px-2" style={{ color: 'var(--text-muted)' }}>
-        Props · {related.length} modelos
+        Props · {related.length} models
       </p>
       <div className="space-y-2">
         {related.map((proj) => (

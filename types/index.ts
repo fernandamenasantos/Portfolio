@@ -48,6 +48,7 @@ export interface Project {
   description: string;
   category: Exclude<Category, 'all'>;
   thumbnail: string;
+  video?: string;        // video shown as the thumbnail and played on the project page
   modelPath?: string;
   images?: string[];
   moodboard?: string[];   // reference/inspiration images

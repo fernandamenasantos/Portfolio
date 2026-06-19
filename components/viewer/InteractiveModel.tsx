@@ -44,7 +44,7 @@ function getMat(mesh: THREE.Mesh): THREE.MeshStandardMaterial | null {
 export default function InteractiveModel({ modelPath, meshInfo, materialOverrides }: Props) {
   const { scene } = useGLTF(modelPath);
   const { camera, gl } = useThree();
-  const { setSelectedMesh, setHoveredMesh, hoveredMesh, setLoading, displayMode, shadingMode, isolatedMesh } = useViewerStore();
+  const { setSelectedMesh, setHoveredMesh, hoveredMesh, setLoading, displayMode, shadingMode, isolatedMesh, setModelStats } = useViewerStore();
 
   const originalProps = useRef<Map<string, OriginalProps>>(new Map());
   const wireframeLines = useRef<WireframeLine[]>([]);
@@ -61,6 +61,34 @@ export default function InteractiveModel({ modelPath, meshInfo, materialOverride
   useEffect(() => {
     setLoading(false);
   }, [scene, setLoading]);
+
+  // Compute geometry stats from the original GLTF (materials are shared here, so the
+  // material count is honest — the per-mesh clone below would over-count them).
+  useEffect(() => {
+    let triangles = 0;
+    let vertices = 0;
+    let meshes = 0;
+    const materialIds = new Set<string>();
+
+    scene.traverse((obj) => {
+      if (!(obj as THREE.Mesh).isMesh) return;
+      const mesh = obj as THREE.Mesh;
+      const geo = mesh.geometry;
+      const posCount = geo.getAttribute('position')?.count ?? 0;
+      triangles += geo.index ? geo.index.count / 3 : posCount / 3;
+      vertices += posCount;
+      meshes += 1;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      mats.forEach((m) => m && materialIds.add(m.uuid));
+    });
+
+    setModelStats({
+      triangles: Math.round(triangles),
+      vertices,
+      materials: materialIds.size,
+      meshes,
+    });
+  }, [scene, setModelStats]);
 
   // Clone scene so original GLTF cache isn't mutated
   useLayoutEffect(() => {

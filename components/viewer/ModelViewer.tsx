@@ -11,6 +11,7 @@ import LoadingOverlay from './LoadingOverlay';
 import ViewerErrorBoundary from './ViewerErrorBoundary';
 import DisplayModeSelector from './DisplayModeSelector';
 import ViewerToolbar from './ViewerToolbar';
+import ModelStatsPanel from './ModelStatsPanel';
 
 interface Props {
   project: Project;
@@ -19,7 +20,7 @@ interface Props {
 export default function ModelViewer({ project }: Props) {
   const {
     isLoading, setLoading, applySceneConfig,
-    setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode,
+    setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode, setModelStats,
   } = useViewerStore();
 
   useEffect(() => {
@@ -28,8 +29,9 @@ export default function ModelViewer({ project }: Props) {
     setHoveredMesh(null);
     setDisplayMode('shaded');
     setShadingMode('soft');
+    setModelStats(null);
     applySceneConfig({ background: false, ...(project.defaultScene ?? {}) });
-  }, [project.id, project.defaultScene, setLoading, setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode, applySceneConfig]);
+  }, [project.id, project.defaultScene, setLoading, setSelectedMesh, setHoveredMesh, setDisplayMode, setShadingMode, setModelStats, applySceneConfig]);
 
   if (!project.modelPath) {
     return (
@@ -58,6 +60,9 @@ export default function ModelViewer({ project }: Props) {
 
       {/* Reset camera + screenshot buttons — bottom right */}
       {!isLoading && <ViewerToolbar />}
+
+      {/* Geometry budget (tris/verts/materials) — bottom left */}
+      {!isLoading && <ModelStatsPanel />}
 
       {/* R3F Canvas */}
       <ViewerErrorBoundary>

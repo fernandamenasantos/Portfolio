@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 
-const SKILLS = ['Blender', 'Maya', 'PBR', 'Character Design', 'Environment', 'Props', 'Modelado 3D', 'Texturizado'];
+const SKILLS = ['Blender', 'Maya', 'Unity', 'PBR Texturing', 'Stylized Art', 'Hard-Surface', 'Environment Art', 'Props', 'Game-Ready Assets', 'Real-Time', '3D Modeling'];
 
 const up = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -103,12 +103,13 @@ export default function AboutPage() {
         {/* ── Bio ── */}
         <motion.div {...up(0.12)} className="mt-12 space-y-5">
           <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Diseñadora 3D con enfoque en modelado de personajes, escenarios y props.
-            Trabajo con materiales PBR y pipelines de producción orientados a la narrativa visual.
+            3D artist focused on stylized props, environments and characters for games.
+            I build game-ready assets with PBR materials and production pipelines geared
+            toward real-time rendering and visual storytelling.
           </p>
           <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Utilizo Blender como herramienta principal, con interés en crear piezas
-            que cuenten historias a través del detalle y la atmósfera.
+            I work primarily in Blender and Maya, combining hard-surface and organic
+            modeling to create pieces that tell a story through detail and atmosphere.
           </p>
         </motion.div>
 
@@ -118,7 +119,7 @@ export default function AboutPage() {
             className="text-xs uppercase tracking-widest mb-4"
             style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}
           >
-            Herramientas &amp; Especialidades
+            Tools &amp; Specialties
           </p>
           <div className="flex flex-wrap gap-2">
             {SKILLS.map((skill) => (
@@ -147,7 +148,7 @@ export default function AboutPage() {
             className="text-xs uppercase tracking-widest mb-4"
             style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}
           >
-            Contacto
+            Contact
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <ContactCard

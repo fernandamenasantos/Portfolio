@@ -9,6 +9,13 @@ interface SelectedMesh {
 
 export type ShadingMode = 'soft' | 'hard';
 
+export interface ModelStats {
+  triangles: number;
+  vertices: number;
+  materials: number;
+  meshes: number;
+}
+
 interface ViewerState {
   scene: SceneConfig;
   selectedMesh: SelectedMesh | null;
@@ -17,6 +24,7 @@ interface ViewerState {
   isLoading: boolean;
   displayMode: DisplayMode;
   shadingMode: ShadingMode;
+  modelStats: ModelStats | null;   // tri/vert/material counts computed from the loaded GLB
   cameraResetKey: number;
   screenshotKey: number;
 
@@ -31,6 +39,7 @@ interface ViewerState {
   applySceneConfig: (config: Partial<SceneConfig>) => void;
   setDisplayMode: (mode: DisplayMode) => void;
   setShadingMode: (mode: ShadingMode) => void;
+  setModelStats: (stats: ModelStats | null) => void;
   requestCameraReset: () => void;
   requestScreenshot: () => void;
 }
@@ -48,6 +57,7 @@ export const useViewerStore = create<ViewerState>((set) => ({
   isLoading: true,
   displayMode: 'shaded',
   shadingMode: 'soft',
+  modelStats: null,
   cameraResetKey: 0,
   screenshotKey: 0,
 
@@ -77,6 +87,8 @@ export const useViewerStore = create<ViewerState>((set) => ({
   setDisplayMode: (displayMode) => set({ displayMode }),
 
   setShadingMode: (shadingMode) => set({ shadingMode }),
+
+  setModelStats: (modelStats) => set({ modelStats }),
 
   requestCameraReset: () => set((s) => ({ cameraResetKey: s.cameraResetKey + 1 })),
   requestScreenshot: () => set((s) => ({ screenshotKey: s.screenshotKey + 1 })),

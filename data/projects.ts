@@ -5,10 +5,11 @@ export const projects: Project[] = [
     id: 'escena-cafe',
     title: 'Cafe Vintage',
     description:
-      'Escena completa de una cafetería de estilo vintage. Modelado en Maya, iluminación y montaje final en Blender con materiales PBR.',
+      'A full vintage-style café environment, built from a modular kit of game-ready props. Hard-surface and organic modeling in Maya, with lighting, final assembly and PBR materials in Blender.',
     category: 'environment',
     thumbnail: '/thumbnails/Cafe.png',
-    tags: ['environment', 'interior', 'cafe', 'vintage', 'PBR'],
+    video: '/thumbnails/CafeVintage.mp4',
+    tags: ['environment', 'interior', 'cafe', 'stylized', 'game-ready', 'PBR'],
     year: 2026,
     software: ['Maya', 'Blender'],
     relatedProjects: ['cafe-lamp', 'silla-cafe', 'aires', 'ducto-cafe', 'mesa-cafe', 'puerta-cafe', 'pipe-cafe', 'barda-cafe', 'macetas-cafe'],
@@ -17,7 +18,7 @@ export const projects: Project[] = [
     id: 'cafe-lamp',
     title: 'Café Lamp',
     description:
-      'Lámpara de techo del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Ceiling lamp from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/cafe-lamp.jpg',
     modelPath: '/models/cafe-lamp.glb',
@@ -100,7 +101,7 @@ export const projects: Project[] = [
     id: 'silla-cafe',
     title: 'Silla Café',
     description:
-      'Silla de café con diseño moderno, preparada para entornos de interiores y visualización de producto.',
+      'Modern café chair, built game-ready for interior environments and product visualization.',
     category: 'prop',
     thumbnail: '/thumbnails/silla-cafe.jpg',
     modelPath: '/models/silla-cafe.glb',
@@ -117,7 +118,7 @@ export const projects: Project[] = [
     id: 'aires',
     title: 'Aires',
     description:
-      'Aires acondicionados del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Air-conditioning units from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/Aire.jpg',
     modelPath: '/models/Aires.glb',
@@ -135,7 +136,7 @@ export const projects: Project[] = [
     id: 'ducto-cafe',
     title: 'Ducto',
     description:
-      'Ducto de ventilación del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Ventilation duct from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/Ducto.jpg',
     modelPath: '/models/Ducto.glb',
@@ -153,7 +154,7 @@ export const projects: Project[] = [
     id: 'mesa-cafe',
     title: 'Mesa Café',
     description:
-      'Mesa del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Table from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/mesa.jpg',
     modelPath: '/models/Mesa.glb',
@@ -182,7 +183,7 @@ export const projects: Project[] = [
     id: 'puerta-cafe',
     title: 'Puerta Café',
     description:
-      'Puerta del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Door from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/puerta.jpg',
     modelPath: '/models/Puerta.glb',
@@ -207,7 +208,7 @@ export const projects: Project[] = [
     id: 'pipe-cafe',
     title: 'Pipe',
     description:
-      'Tubería del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Piping from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/Pipe.jpg',
     modelPath: '/models/Pipe.glb',
@@ -225,7 +226,7 @@ export const projects: Project[] = [
     id: 'barda-cafe',
     title: 'Barda',
     description:
-      'Barda del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Boundary wall from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/Barda.jpg',
     modelPath: '/models/Barda.glb',
@@ -243,7 +244,7 @@ export const projects: Project[] = [
     id: 'macetas-cafe',
     title: 'Macetas Café',
     description:
-      'Macetas decorativas del proyecto de escena de café. Modelado y texturizado con materiales PBR.',
+      'Decorative planters from the café environment set. Modeled and textured with PBR materials.',
     category: 'prop',
     thumbnail: '/thumbnails/Macetas.jpg',
     modelPath: '/models/Macetas.glb',
@@ -269,7 +270,7 @@ export const projects: Project[] = [
     id: 'ajolote',
     title: 'Ajolote',
     description:
-      'Personaje estilizado basado en el ajolote mexicano. Modelado y texturizado con materiales PBR.',
+      'Stylized creature based on the Mexican axolotl. Modeled and textured with PBR materials.',
     category: 'character',
     thumbnail: '/thumbnails/Ajolote.jpg',
     modelPath: '/models/Ajolote.glb',
@@ -286,7 +287,7 @@ export const projects: Project[] = [
     id: 'mimikyu',
     title: 'Mimikyu',
     description:
-      'Personaje fan-art del Pokémon Mimikyu. Modelado con atención al detalle del diseño original.',
+      'Fan-art character of the Pokémon Mimikyu. Modeled with close attention to the original stylized design.',
     category: 'character',
     thumbnail: '/thumbnails/Mimikyu.jpg',
     modelPath: '/models/Mimikyu.glb',
