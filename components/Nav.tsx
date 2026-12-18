@@ -6,8 +6,6 @@ import { usePathname } from 'next/navigation';
 export default function Nav() {
   const pathname = usePathname();
 
-  const isAbout = pathname === '/about';
-
   return (
     <nav className="shrink-0 flex items-center justify-between px-4 sm:px-6 h-14 border-b border-white/5 bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-50">
       <Link
@@ -18,19 +16,8 @@ export default function Nav() {
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-4">
-        {/* About — pill button, same style as gallery filter pills */}
-        <Link
-          href="/about"
-          className="px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200"
-          style={isAbout
-            ? { background: 'var(--accent)', border: '1px solid var(--accent-dim)', color: 'var(--text-primary)', boxShadow: '0 0 12px rgba(139,92,246,0.35)' }
-            : { background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.35)', color: 'var(--accent)' }
-          }
-          onMouseEnter={(e) => { if (!isAbout) { e.currentTarget.style.background = 'rgba(139,92,246,0.22)'; e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.boxShadow = '0 0 12px rgba(139,92,246,0.25)'; } }}
-          onMouseLeave={(e) => { if (!isAbout) { e.currentTarget.style.background = 'rgba(139,92,246,0.12)'; e.currentTarget.style.borderColor = 'rgba(139,92,246,0.35)'; e.currentTarget.style.boxShadow = 'none'; } }}
-        >
-          About
-        </Link>
+        <NavPill href="/films" label="Films" active={pathname === '/films'} />
+        <NavPill href="/about" label="About" active={pathname === '/about'} />
 
         <a
           href="https://www.linkedin.com/in/fernanda-mena-santos-83470337b"
@@ -56,5 +43,23 @@ export default function Nav() {
         </a>
       </div>
     </nav>
+  );
+}
+
+// Pill button, same style as the gallery filter pills
+function NavPill({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      className="px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200"
+      style={active
+        ? { background: 'var(--accent)', border: '1px solid var(--accent-dim)', color: 'var(--text-primary)', boxShadow: '0 0 12px rgba(139,92,246,0.35)' }
+        : { background: 'rgba(139,92,246,0.12)', border: '1px solid rgba(139,92,246,0.35)', color: 'var(--accent)' }
+      }
+      onMouseEnter={(e) => { if (!active) { e.currentTarget.style.background = 'rgba(139,92,246,0.22)'; e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.boxShadow = '0 0 12px rgba(139,92,246,0.25)'; } }}
+      onMouseLeave={(e) => { if (!active) { e.currentTarget.style.background = 'rgba(139,92,246,0.12)'; e.currentTarget.style.borderColor = 'rgba(139,92,246,0.35)'; e.currentTarget.style.boxShadow = 'none'; } }}
+    >
+      {label}
+    </Link>
   );
 }

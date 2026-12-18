@@ -42,3 +42,7 @@ next-env.d.ts
 
 # large 3D models (>50MB — must be compressed with Draco before committing)
 public/models/EscenaCafe35.glb
+
+# raw video masters (compressed copies live in public/films)
+/*.mp4
+/*.MP4

@@ -42,6 +42,17 @@ export type EnvironmentPreset =
   | 'sunset'
   | 'warehouse';
 
+export interface Film {
+  id: string;
+  title: string;
+  logline: string;      // short format label, e.g. "Animated short"
+  description: string;
+  video: string;
+  poster?: string;      // still frame shown before playback
+  year: number;
+  roles?: string[];     // my roles on the team (e.g. Co-producer, VFX)
+}
+
 export interface Project {
   id: string;
   title: string;
